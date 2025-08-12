@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bengaluru Air Quality Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Clean Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-left">
+          <div class="location-info">
+            <i class="fas fa-map-marker-alt"></i>
+            <span id="currentLocation">Bengaluru, Karnataka</span>
+          </div>
+        </div>
+        <div class="header-center">
+          <h1 class="app-title">Air Quality Monitor</h1>
+        </div>
+        <div class="header-right">
+          <div class="last-updated">
+            <i class="fas fa-clock"></i>
+            <span id="lastUpdated">Loading...</span>
+          </div>
+          <button id="refreshBtn" class="refresh-btn">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+      <div class="container">
+        <!-- Current Status Cards -->
+        <section class="status-grid">
+          <!-- Weather Card -->
+          <div class="status-card weather-card">
+            <div class="card-header">
+              <h2>Current Weather</h2>
+              <div class="weather-icon">
+                <i id="weatherIcon" class="fas fa-sun"></i>
+              </div>
+            </div>
+            <div class="weather-main">
+              <div class="temperature">
+                <span id="temperature">--°</span>
+                <div class="temp-details">
+                  <div id="weatherDescription">Loading...</div>
+                  <div class="feels-like">Feels like <span id="feelsLike">--°</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="weather-stats">
+              <div class="stat-item">
+                <i class="fas fa-tint"></i>
+                <div>
+                  <span class="stat-label">Humidity</span>
+                  <span class="stat-value" id="humidity">--%</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <i class="fas fa-wind"></i>
+                <div>
+                  <span class="stat-label">Wind</span>
+                  <span class="stat-value" id="windSpeed">-- km/h</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <i class="fas fa-thermometer-half"></i>
+                <div>
+                  <span class="stat-label">Pressure</span>
+                  <span class="stat-value" id="pressure">-- hPa</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <i class="fas fa-eye"></i>
+                <div>
+                  <span class="stat-label">Visibility</span>
+                  <span class="stat-value" id="visibility">-- km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Air Quality Card -->
+          <div class="status-card aqi-card">
+            <div class="card-header">
+              <h2>Air Quality Index</h2>
+              <div class="aqi-badge" id="aqiBadge">
+                <span id="aqiValue">--</span>
+                <span id="aqiLevel">Loading</span>
+              </div>
+            </div>
+            <div class="aqi-details">
+              <div class="pollutant-item">
+                <div class="pollutant-info">
+                  <span class="pollutant-name">PM2.5</span>
+                  <span class="pollutant-value" id="pm25">-- μg/m³</span>
+                </div>
+                <div class="pollutant-bar">
+                  <div class="bar-fill" id="pm25Bar"></div>
+                </div>
+              </div>
+              <div class="pollutant-item">
+                <div class="pollutant-info">
+                  <span class="pollutant-name">PM10</span>
+                  <span class="pollutant-value" id="pm10">-- μg/m³</span>
+                </div>
+                <div class="pollutant-bar">
+                  <div class="bar-fill" id="pm10Bar"></div>
+                </div>
+              </div>
+              <div class="pollutant-item">
+                <div class="pollutant-info">
+                  <span class="pollutant-name">NO₂</span>
+                  <span class="pollutant-value" id="no2">-- μg/m³</span>
+                </div>
+                <div class="pollutant-bar">
+                  <div class="bar-fill" id="no2Bar"></div>
+                </div>
+              </div>
+              <div class="pollutant-item">
+                <div class="pollutant-info">
+                  <span class="pollutant-name">O₃</span>
+                  <span class="pollutant-value" id="o3">-- μg/m³</span>
+                </div>
+                <div class="pollutant-bar">
+                  <div class="bar-fill" id="o3Bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Health Recommendations Card -->
+          <div class="status-card health-card">
+            <div class="card-header">
+              <h2>Health Recommendations</h2>
+              <i class="fas fa-heartbeat"></i>
+            </div>
+            <div id="healthAdvice" class="health-content">
+              <p>Loading health recommendations...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Air Quality Trends</h3>
+              <div class="chart-controls">
+                <button class="chart-btn active" data-period="24h">24H</button>
+                <button class="chart-btn" data-period="7d">7D</button>
+                <button class="chart-btn" data-period="30d">30D</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="aqiChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Weather Trends</h3>
+              <div class="chart-controls">
+                <button class="chart-btn active" data-period="24h">24H</button>
+                <button class="chart-btn" data-period="7d">7D</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="weatherChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Location Comparison -->
+        <section class="comparison-section">
+          <div class="section-header">
+            <h2>Bengaluru Areas Comparison</h2>
+            <div class="comparison-controls">
+              <button class="comparison-btn active" data-metric="aqi">AQI</button>
+              <button class="comparison-btn" data-metric="temp">Temperature</button>
+              <button class="comparison-btn" data-metric="humidity">Humidity</button>
+            </div>
+          </div>
+          <div class="comparison-grid" id="comparisonGrid">
+            <!-- Dynamic content will be inserted here -->
+          </div>
+        </section>
+
+        <!-- Weekly Forecast -->
+        <section class="forecast-section">
+          <div class="section-header">
+            <h2>7-Day Forecast</h2>
+          </div>
+          <div class="forecast-grid" id="weeklyForecast">
+            <!-- Dynamic content will be inserted here -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="loading-spinner"></div>
+      <p>Loading data...</p>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
